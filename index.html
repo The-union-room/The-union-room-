@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="description" content="The Union Room — thoughtful relationship guidance and education.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>The Union Room</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#090909;color:#f6eddb;font-family:Arial,sans-serif}#app{height:100%;display:flex;flex-direction:column}.bar{min-height:58px;background:#0d0d0c;border-bottom:1px solid #9e793d;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:10px}.brand{display:flex;align-items:center;gap:10px;letter-spacing:.18em;font-size:12px}.brand img{width:42px;height:42px}.actions{display:flex;gap:8px}.btn{border:1px solid #c9a45d;background:#c9a45d;color:#17120a;border-radius:3px;padding:10px 13px;font-weight:700;font-size:12px}.btn.secondary{background:transparent;color:#e6c985}.frame{border:0;width:100%;height:100%;flex:1;background:#090909}.hint{display:none;background:#17130c;color:#ead5a5;padding:10px 14px;text-align:center;font-size:12px;line-height:1.5}.hint.show{display:block}@media(max-width:390px){.brand span{letter-spacing:.12em}.btn{padding:9px;font-size:11px}}
+</style></head>
+<body><div id="app"><header class="bar"><div class="brand"><img src="./icons/icon-192.svg" alt=""><span>THE UNION ROOM<br><small style="letter-spacing:.12em;color:#bdb4a3">RELATIONSHIP GUIDANCE &amp; EDUCATION</small></span></div><div class="actions"><button id="install" class="btn" hidden>INSTALL APP</button><button id="open" class="btn secondary">OPEN WEBSITE ↗</button></div></header><div id="hint" class="hint">To install: use your browser menu and choose “Add to Home screen” or “Install app”. On iPhone, tap Share → Add to Home Screen.</div><iframe class="frame" title="The Union Room website" src="https://4081e191.the-union-room.pages.dev/" allow="clipboard-read; clipboard-write"></iframe></div>
+<script>
+const install=document.getElementById('install'), hint=document.getElementById('hint');
+document.getElementById('open').onclick=()=>window.open('https://4081e191.the-union-room.pages.dev/','_blank','noopener');
+let promptEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;install.hidden=false;});
+install.onclick=async()=>{if(!promptEvent){hint.classList.add('show');return;}promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;install.hidden=true;};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone){hint.classList.add('show');}
+</script></body></html>
